@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Place of Stuff</title>
+    <link rel="stylesheet" href="css/placeofstuff.css" />
+  </head>
+  <body>
+    <div class="app">
+      <h1>Place of Stuff</h1>
+
+      <div class="places-row">
+        <div class="field place-select-field">
+          <label for="placeSelect">Places</label>
+          <select id="placeSelect">
+            <option value="">Select a place</option>
+          </select>
+        </div>
+        <div class="field find-field">
+          <label for="findStuffInput">Find stuff</label>
+          <input id="findStuffInput" type="text" placeholder="Search items" />
+        </div>
+      </div>
+
+      <div class="scene-layout">
+        <div class="scene-box">
+          <button id="addPlaceBtn" class="canvas-add-place" type="button">Add place</button>
+          <canvas id="scene" width="1200" height="560" aria-label="Interactive 3D view of rooms and items. Drag to pan and scroll to zoom."></canvas>
+          <div class="legend"><strong>3D view:</strong> places + items · drag to pan · scroll to zoom</div>
+        </div>
+
+        <div id="placePanel" class="place-panel hidden">
+          <div id="placeDetailSection" class="place-detail hidden" aria-live="polite">
+            <div class="place-detail-header">
+              <h2>Place details</h2>
+              <div class="place-detail-actions">
+                <button id="deletePlaceBtn" type="button" class="delete-btn">Delete</button>
+                <button id="closePlaceDetailBtn" type="button" class="close-btn" aria-label="Close place details">×</button>
+              </div>
+            </div>
+            <div id="placeDetailContent" class="place-detail-content"></div>
+            <div class="place-detail-save-row">
+              <button id="savePlaceBtn" type="button">Save</button>
+            </div>
+          </div>
+
+          <section id="placeCreationSection" class="place-creation hidden" aria-labelledby="placeCreationTitle">
+            <div class="place-creation-header">
+              <div>
+                <p class="eyebrow">New place</p>
+                <h2 id="placeCreationTitle">Define the space</h2>
+              </div>
+              <p class="unit-note">All measurements are in meters. Click the 3D scene to place a corner, then drag to set the opposite corner.</p>
+            </div>
+            <div class="place-creation-layout">
+              <div class="creation-fields">
+                <div id="placeNameField" class="field">
+                  <label for="placeNameInput">Place name</label>
+                  <input id="placeNameInput" type="text" placeholder="e.g. Workshop" autocomplete="off" />
+                </div>
+                <div id="placeSplitField" class="field hidden">
+                  <label for="placeSplitCountInput">Number of equal-height parts</label>
+                  <select id="placeSplitCountInput">
+                    <option value="2">2 parts</option>
+                    <option value="3" selected>3 parts</option>
+                    <option value="4">4 parts</option>
+                    <option value="5">5 parts</option>
+                    <option value="6">6 parts</option>
+                    <option value="7">7 parts</option>
+                    <option value="8">8 parts</option>
+                    <option value="9">9 parts</option>
+                    <option value="10">10 parts</option>
+                  </select>
+                </div>
+                <div id="placeGeometryFields" class="dimension-grid">
+                  <div class="field">
+                    <label for="placeWidthInput">Width (x), m</label>
+                    <input id="placeWidthInput" type="number" min="0.1" step="0.1" value="4" />
+                  </div>
+                  <div class="field">
+                    <label for="placeDepthInput">Depth (y), m</label>
+                    <input id="placeDepthInput" type="number" min="0.1" step="0.1" value="3" />
+                  </div>
+                  <div class="field">
+                    <label for="placeHeightInput">Height (z), m</label>
+                    <input id="placeHeightInput" type="number" min="0" step="0.1" value="2.5" />
+                  </div>
+                </div>
+                <div class="creation-actions">
+                  <button id="createPlaceBtn" type="button">Create place</button>
+                  <button id="cancelPlaceBtn" type="button" class="secondary-btn">Cancel</button>
+                </div>
+              </div>
+              <p id="placePlacementStatus" class="place-placement-status">Click the map to place the first corner.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="js/placeofstuff.js"></script>
+  </body>
+</html>
